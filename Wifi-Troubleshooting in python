@@ -1,0 +1,37 @@
+from reportlab.lib.pagesizes import letter
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, ListFlowable, ListItem
+from reportlab.lib.styles import getSampleStyleSheet
+
+# Create PDF
+file_path = "/mnt/data/WiFi_Troubleshooting_Guide.pdf"
+doc = SimpleDocTemplate(file_path, pagesize=letter)
+styles = getSampleStyleSheet()
+story = []
+
+# Title
+story.append(Paragraph("Wi-Fi Troubleshooting Guide", styles["Title"]))
+story.append(Spacer(1, 12))
+
+# Intro
+story.append(Paragraph("A quick-reference guide for diagnosing and resolving common Wi-Fi connectivity issues.", styles["Normal"]))
+story.append(Spacer(1, 12))
+
+# Steps
+steps = [
+    "Confirm it’s actually the Wi-Fi: Test multiple devices. If others connect fine, the problem is device-specific.",
+    "Quick resets: Toggle Wi-Fi off/on, forget and reconnect to the network, reboot router/modem.",
+    "Check the basics: Ensure you’re within range, on the right network, and typing the correct password.",
+    "Rule out ISP issues: Check router status lights, test with Ethernet, and verify ISP service status.",
+    "Device-specific fixes: Restart device, update network drivers/OS, flush DNS, or reset network settings.",
+    "Router-level troubleshooting: Log into router admin panel, check ISP IP assignment, change Wi-Fi channel, update firmware.",
+    "Nuclear option: Reset router to factory defaults and reconfigure. Contact ISP if issue persists."
+]
+
+story.append(ListFlowable(
+    [ListItem(Paragraph(step, styles["Normal"])) for step in steps],
+    bulletType='1'
+))
+
+# Build PDF
+doc.build(story)
+file_path
